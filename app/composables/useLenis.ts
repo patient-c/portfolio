@@ -17,8 +17,6 @@ export function useLenis(): void {
       return
     }
 
-    gsap.registerPlugin(ScrollTrigger)
-
     const lenis = new Lenis()
     const updateScrollTrigger = () => ScrollTrigger.update()
     const updateLenis = (time: number) => lenis.raf(time * 1000)
