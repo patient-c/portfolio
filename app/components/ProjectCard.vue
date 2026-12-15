@@ -24,11 +24,12 @@ const isOriginalVisible = computed(() => (
   && originalLoaded.value
   && !originalFailed.value
 ))
-const showPlaceholder = computed(() => (
-  !isOriginalVisible.value
-  && (status.value !== 'ready' || !originalLoaded.value || originalFailed.value)
-))
-const placeholderText = computed(() => `[TODO: add /public${props.previewSrc}]`)
+
+// const showPlaceholder = computed(() => (
+//   !isOriginalVisible.value
+//   && (status.value !== 'ready' || !originalLoaded.value || originalFailed.value)
+// ))
+// const placeholderText = computed(() => `[TODO: add /public${props.previewSrc}]`)
 
 function onFocusOut(event: FocusEvent): void {
   const nextTarget = event.relatedTarget
