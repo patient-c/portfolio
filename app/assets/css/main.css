@@ -1,0 +1,153 @@
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #000000;
+  --fg: #B7F076;
+  --fg-dim: rgba(183, 240, 118, 0.55);
+  --fg-faint: rgba(183, 240, 118, 0.15);
+
+  color-scheme: dark;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--bg);
+  color: var(--fg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 20rem;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  min-width: 20rem;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--fg-dim);
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  color: var(--fg-dim);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 0.25rem;
+}
+
+button,
+.button {
+  border: 0;
+  padding: 0.65rem 0.9rem;
+  background: var(--fg);
+  color: var(--bg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-shell {
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--fg-faint);
+  background: var(--bg);
+}
+
+.site-brand {
+  color: var(--fg);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+.site-nav-number,
+.site-footer {
+  color: var(--fg-dim);
+}
+
+.site-main {
+  min-height: 100vh;
+}
+
+.page-section {
+  min-height: 60svh;
+  border-bottom: 1px solid var(--fg-faint);
+  scroll-margin-top: 6rem;
+}
+
+.page-section--hero {
+  min-height: calc(100svh - 5rem);
+}
+
+.site-footer {
+  justify-content: flex-start;
+  border-top: 1px solid var(--fg-faint);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 42rem) {
+  .site-shell {
+    width: min(100% - 2rem, 76rem);
+  }
+
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .site-nav {
+    justify-content: flex-start;
+    gap: 0.5rem 1rem;
+  }
+}
