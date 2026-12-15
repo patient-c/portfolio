@@ -7,8 +7,13 @@ const isIntroVisible = ref(true)
 const progress = ref(0)
 const introElement = ref<HTMLElement | null>(null)
 const heroSection = ref<HTMLElement | null>(null)
+const heroCanvas = ref<HTMLCanvasElement | null>(null)
 const aboutSection = ref<HTMLElement | null>(null)
 const workSection = ref<HTMLElement | null>(null)
+const { status: asciiStatus } = useAsciiCanvas(heroCanvas, {
+  src: '/hero.jpg',
+  cellSize: 10
+})
 const asciiMeter = computed(() => {
   const filledCount = Math.floor(progress.value / 10)
   const rampIndex = Math.min(
@@ -103,9 +108,15 @@ onBeforeUnmount(() => {
     class="page-section page-section--hero"
     aria-label="Inicio"
   >
-    <div class="hero-content" :class="{ 'hero-content--pending': isIntroVisible }">
-      <h1 class="hero-title"><ScrambleText text="Rolando Rotela" /></h1>
-      <p class="hero-role">Desarrollador BackEnd Jr</p>
+    <div class="hero-layout">
+      <div class="hero-content" :class="{ 'hero-content--pending': isIntroVisible }">
+        <h1 class="hero-title"><ScrambleText text="Rolando Rotela" /></h1>
+        <p class="hero-role">Desarrollador BackEnd Jr</p>
+      </div>
+      <div class="hero-ascii" aria-hidden="true">
+        <canvas ref="heroCanvas" class="hero-ascii__canvas" />
+        <pre v-if="asciiStatus !== 'ready'" class="hero-ascii__fallback">[TODO: add /public/hero.jpg]</pre>
+      </div>
     </div>
   </section>
 
