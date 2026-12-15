@@ -9,6 +9,7 @@ export interface AsciiCanvasOptions {
   src: string
   cellSize?: number
   ramp?: string
+  interactive?: boolean
 }
 
 type ImageStatus = 'loading' | 'ready' | 'error'
@@ -63,7 +64,8 @@ export function useAsciiCanvas(
       return
     }
 
-    allowPointerAnimation = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    allowPointerAnimation = options.interactive !== false
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       && !window.matchMedia('(pointer: coarse)').matches
 
     if (allowPointerAnimation) {

@@ -176,6 +176,15 @@ onBeforeUnmount(() => {
           </ul>
         </article>
       </div>
+      <div id="projects" class="project-section">
+        <h3 class="section-subheading" data-reveal-line>Proyectos</h3>
+        <ProjectCard
+          name="Aeroctalia"
+          description="Configuración de escritorio Hyprland para Arch Linux: Hyprland, Noctalia y Kvantum."
+          href="https://github.com/patient-c/Aeroctalia"
+          preview-src="/projects/aeroctalia.jpg"
+        />
+      </div>
     </div>
   </section>
   <section id="contact" class="page-section" aria-label="Contacto" />
