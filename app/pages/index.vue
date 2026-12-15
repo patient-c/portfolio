@@ -53,7 +53,7 @@ onMounted(async () => {
     timeline.addLabel('count')
     timeline.to(count, {
       value: 100,
-      duration: 2,
+      duration: 0.9,
       ease: 'none',
       onUpdate: () => {
         progress.value = Math.floor(count.value)
@@ -187,5 +187,14 @@ onBeforeUnmount(() => {
       </div>
     </div>
   </section>
-  <section id="contact" class="page-section" aria-label="Contacto" />
+  <section
+    id="contact"
+    class="page-section content-section"
+    aria-labelledby="contact-title"
+  >
+    <div class="section-content">
+      <h2 id="contact-title" class="section-heading">Contacto</h2>
+      <p><a href="mailto:rolirotela@gmail.com">rolirotela@gmail.com</a></p>
+    </div>
+  </section>
 </template>

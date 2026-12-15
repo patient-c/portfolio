@@ -2,6 +2,12 @@
 
 Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
+## Deployment metadata
+
+Set `NUXT_PUBLIC_SITE_URL` to the public site URL before running `npm run generate`.
+This value is used for canonical/Open Graph URLs, `robots.txt`, and `sitemap.xml`.
+The default value is a TODO placeholder and must be replaced before deployment.
+
 ## Setup
 
 Make sure to install dependencies:

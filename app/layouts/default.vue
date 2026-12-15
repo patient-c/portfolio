@@ -17,13 +17,14 @@ function navigateToSection(hash: string): void {
 </script>
 
 <template>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <div class="site-shell">
     <header class="site-header">
       <a class="site-brand" href="#hero">Rolando Rotela</a>
       <FullscreenMenu @navigate="navigateToSection" />
     </header>
 
-    <main id="main-content" class="site-main">
+    <main id="main-content" class="site-main" tabindex="-1">
       <slot />
     </main>
 
