@@ -52,8 +52,10 @@ const spokenLanguages = ['Castellano: Nativo', 'Inglés: Nivel Pre Intermedio']
 const root = ref<HTMLElement | null>(null)
 const backdropCanvas = ref<HTMLCanvasElement | null>(null)
 const heroCanvas = ref<HTMLCanvasElement | null>(null)
+const { app: { baseURL } } = useRuntimeConfig()
+const heroSrc = `${baseURL}hero.jpg`
 const { status: heroStatus } = useAsciiCanvas(heroCanvas, {
-  src: '/hero.jpg',
+  src: heroSrc,
   cellSize: 12
 })
 useAsciiBackdrop(backdropCanvas)
@@ -391,7 +393,7 @@ function onPointerMove(event: PointerEvent): void {
         </div>
         <div class="hero-visual" aria-hidden="true" data-enter>
           <img
-            src="/hero.jpg"
+            :src="heroSrc"
             alt=""
             class="hero-visual__fallback"
             :class="{ 'hero-visual__fallback--visible': heroStatus === 'error' }"
