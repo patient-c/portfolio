@@ -46,7 +46,7 @@ const experiences = [
 
 const languages = ['Python', 'JavaScript', 'Node.JS']
 const databases = ['SQL Server', 'PostgreSQL', 'MongoDB']
-const tools = ['Git', 'Jira', 'GLPI', 'Nextcloud']
+const tools = ['Git', 'Jira', 'Bash', 'Github Copilot']
 const spokenLanguages = ['Castellano: Nativo', 'Inglés: Nivel Pre Intermedio']
 
 const root = ref<HTMLElement | null>(null)
@@ -430,7 +430,7 @@ function onPointerMove(event: PointerEvent): void {
 
         <div class="about-skills" data-enter>
           <p class="eyebrow">[ stack / idiomas ]</p>
-          <h3 class="screen-subtitle">Tecnologías / herramientas</h3>
+          <h3 class="screen-subtitle">Tecnologías / Herramientas</h3>
           <div class="skill-groups">
             <section class="skill-group" aria-labelledby="skill-language-title">
               <h4 id="skill-language-title">Lenguajes</h4>
