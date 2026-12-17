@@ -422,7 +422,7 @@ function onPointerMove(event: PointerEvent): void {
               <div><dt>Rol</dt><dd>Desarrollador BackEnd Jr</dd></div>
               <div><dt>Lenguajes</dt><dd>Python, JavaScript, Node.JS</dd></div>
               <div><dt>Bases de datos</dt><dd>SQL Server, PostgreSQL, MongoDB</dd></div>
-              <div><dt>Herramientas</dt><dd>Git, Jira, GLPI, Nextcloud</dd></div>
+              <div><dt>Herramientas</dt><dd>Git, Jira, Bash, Github Copilot</dd></div>
             </dl>
             <span class="terminal-cursor" aria-hidden="true" />
           </div>
