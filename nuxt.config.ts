@@ -4,6 +4,8 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   app: {
+    // Required for GitHub Pages project site: https://patient-c.github.io/portfolio/
+    baseURL: '/portfolio/',
     head: {
       htmlAttrs: { lang: 'es' },
       link: [
