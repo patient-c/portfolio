@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
 const DEFAULT_ASCII_RAMP = ' .:-=+*#%@'
 const ASCII_COLOR = '#B7F076'
 const BACKGROUND_COLOR = '#000000'
-const CHARACTER_WIDTH_RATIO = 0.62
+const CHARACTER_WIDTH_RATIO = 0.52
 
 export interface AsciiCanvasOptions {
   src: string
@@ -58,7 +58,7 @@ export function useAsciiCanvas(
 
     context = target.getContext('2d')
     sampleCanvas = document.createElement('canvas')
-    sampleContext = sampleCanvas.getContext('2d')
+    sampleContext = sampleCanvas.getContext('2d', { willReadFrequently: true })
     if (!context || !sampleContext) {
       status.value = 'error'
       return
@@ -72,6 +72,7 @@ export function useAsciiCanvas(
       target.addEventListener('pointermove', onPointerMove, { passive: true })
       target.addEventListener('pointerleave', onPointerLeave, { passive: true })
     }
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     if ('IntersectionObserver' in window) {
       intersectionObserver = new IntersectionObserver(([entry]) => {
@@ -124,6 +125,7 @@ export function useAsciiCanvas(
     intersectionObserver?.disconnect()
     resizeObserver?.disconnect()
     window.removeEventListener('resize', requestRender)
+    document.removeEventListener('visibilitychange', onVisibilityChange)
     target?.removeEventListener('pointermove', onPointerMove)
     target?.removeEventListener('pointerleave', onPointerLeave)
     if (image) {
@@ -153,8 +155,23 @@ export function useAsciiCanvas(
     requestRender()
   }
 
+  function onVisibilityChange(): void {
+    if (document.hidden) {
+      cancelRender()
+    } else {
+      requestRender()
+    }
+  }
+
   function requestRender(): void {
-    if (isDisposed || !isVisible || !image?.complete || image.naturalWidth === 0 || frameId !== null) {
+    if (
+      isDisposed
+      || !isVisible
+      || document.hidden
+      || !image?.complete
+      || image.naturalWidth === 0
+      || frameId !== null
+    ) {
       return
     }
     frameId = window.requestAnimationFrame(render)
@@ -196,10 +213,15 @@ export function useAsciiCanvas(
         const green = sampledPixels[pixelOffset + 1] ?? 0
         const blue = sampledPixels[pixelOffset + 2] ?? 0
         const brightness = (red * 0.2126) + (green * 0.7152) + (blue * 0.0722)
+        if (brightness < 4) {
+          continue
+        }
         const lastRampIndex = ramp.length - 1
-        const baseIndex = Math.round((brightness / 255) * lastRampIndex)
+        const normalizedBrightness = brightness / 255
+        const mappedBrightness = Math.pow(normalizedBrightness, 0.72)
+        const baseIndex = Math.round(mappedBrightness * lastRampIndex)
         let characterIndex = baseIndex
-        let alpha = Math.max(0.12, brightness / 255)
+        let alpha = Math.min(1, 0.22 + mappedBrightness * 0.78)
 
         const x = column * cellWidth
         const y = row * cellSize

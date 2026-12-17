@@ -6,9 +6,9 @@ rolirotela@gmail.com  |  595 992 492 824  |  Villa Hayes ( Paraguay ) |  https:/
 
 ## **Skills** 
 
-|**Languages:**|Python, JavaScript, HTML, CSS|
+|**Languages:**|Python, JavaScript, Node.JS|
 |---|---|
-|**Databases:**|SQL Server, PostgreSQL|
+|**Databases:**|SQL Server, PostgreSQL, MongoDB|
 |**Technologies / Tools:**|Git, Jira, GLPI, Nextcloud|
 
 
