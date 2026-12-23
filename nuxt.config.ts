@@ -1,4 +1,5 @@
-# https://nuxt.com/docs/api/configuration/nuxt-config
+// https://nuxt.com/docs/api/configuration/nuxt-config
+// Required for GitHub Pages project site: https://patient-c.github.io/portfolio/
 const BASE_URL = '/portfolio/'
 
 export default defineNuxtConfig({
