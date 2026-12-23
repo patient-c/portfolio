@@ -1,8 +1,8 @@
-# Dependencies
+# Dependencias
 node_modules/
-dist/
 
-# Nuxt outputs
+# Salidas de build (Nuxt / Nitro)
+dist/
 .output/
 .nuxt/
 .nitro/
@@ -12,13 +12,30 @@ dist/
 # Logs
 logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Misc
-.DS_Store
-.fleet
-.idea
-
-# Local env files
+# Archivos de entorno local (se conserva .env.example como plantilla)
 .env
 .env.*
 !.env.example
+
+# Editores e IDEs
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.fleet
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Caches de linting y pruebas
+.eslintcache
+.stylelintcache
+coverage/
+.nyc_output/
