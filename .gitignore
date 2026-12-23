@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+dist/
+
+# Nuxt outputs
+.output/
+.nuxt/
+.nitro/
+.cache/
+.data/
+
+# Logs
+logs/
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example

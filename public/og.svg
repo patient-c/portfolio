@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#000000"/>
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#B7F076" stroke-opacity="0.15" stroke-width="2"/>
+  <g font-family="JetBrains Mono, monospace">
+    <text x="88" y="150" fill="#B7F076" fill-opacity="0.55" font-size="24">[ PORTAFOLIO / BACKEND ]</text>
+    <text x="88" y="302" fill="#B7F076" font-size="76" font-weight="700">Rolando Rotela</text>
+    <text x="88" y="378" fill="#B7F076" fill-opacity="0.55" font-size="32">Desarrollador BackEnd Jr</text>
+    <text x="88" y="520" fill="#B7F076" fill-opacity="0.55" font-size="24">Python / JavaScript / SQL Server / PostgreSQL</text>
+  </g>
+</svg>
